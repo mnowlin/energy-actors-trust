@@ -151,6 +151,39 @@ mnl_fit <- multinom(
 )
 
 # ---------------------------------------------------------------------------
+# 2b. Party composition of each trust class
+#     Weighted percent of Democrats and of Republicans falling in each class
+#     (each party's column sums to 100). Differences are tested class by
+#     class with a weighted linear probability model (class indicator ~
+#     Republican) among partisans, HC1 robust SEs. Independents excluded.
+# ---------------------------------------------------------------------------
+
+partisans <- energy_actors_data |> filter(democrat == 1 | republican == 1)
+
+party_class_tbl <- bind_rows(lapply(level_order, function(cl) {
+  y <- as.numeric(partisans$trust_class == cl)
+  fit <- lm_robust(y ~ republican, data = partisans, weights = weight,
+                   se_type = "HC1")
+  dem_pct <- 100 * weighted.mean(y[partisans$democrat == 1],
+                                 partisans$weight[partisans$democrat == 1])
+  rep_pct <- 100 * weighted.mean(y[partisans$republican == 1],
+                                 partisans$weight[partisans$republican == 1])
+  data.frame(class = cl, dem_pct = dem_pct, rep_pct = rep_pct,
+             diff = rep_pct - dem_pct,
+             p = unname(fit$p.value["republican"]))
+}))
+
+party_class_display <- party_class_tbl |>
+  mutate(stars = case_when(p < 0.001 ~ "***", p < 0.01 ~ "**",
+                           p < 0.05 ~ "*", p < 0.1 ~ "†", TRUE ~ ""),
+         dem_pct = sprintf("%.1f", dem_pct),
+         rep_pct = sprintf("%.1f", rep_pct),
+         diff = paste0(sprintf("%.1f", diff), stars)) |>
+  dplyr::select(class, dem_pct, rep_pct, diff)
+
+party_n <- c(dem = sum(partisans$democrat == 1), rep = sum(partisans$republican == 1))
+
+# ---------------------------------------------------------------------------
 # 3. Validity check: does trust-class membership predict concern about
 #    pollution, net of demographics and political beliefs? A single flagship
 #    outcome (rather than all five concern items) to keep this a validity
@@ -164,3 +197,33 @@ concern_fit <- lm_robust(
   weights = weight,
   se_type = "HC1"
 )
+
+# ---------------------------------------------------------------------------
+# 4. Objects for inline R in the manuscript text
+# ---------------------------------------------------------------------------
+
+# Format a p-value APA-style without the leading zero (e.g., ".055")
+fmt_p <- function(p) sub("^0", "", sprintf("%.3f", p))
+# Format a number to a fixed number of decimals
+fmt_n <- function(x, digits = 2) sprintf(paste0("%.", digits, "f"), x)
+
+# Class sizes (%) and P(High trust) by class, indexed by class label
+class_pct_inline <- setNames(lca_class_size_tbl$pct,
+                             as.character(lca_class_size_tbl$trust_class))
+prob_high_inline <- probhigh
+rownames(prob_high_inline) <- class_labels
+
+# Multinomial logit coefficients and Wald p-values, rows = class label
+mnl_summary <- summary(mnl_fit)
+mnl_coef_inline <- mnl_summary$coefficients
+mnl_p_inline <- 2 * pnorm(-abs(mnl_summary$coefficients / mnl_summary$standard.errors))
+rownames(mnl_coef_inline) <- sub(" \\([0-9.]+%\\)$", "", rownames(mnl_coef_inline))
+rownames(mnl_p_inline) <- rownames(mnl_coef_inline)
+
+# Concern regression coefficients and p-values
+concern_coef_inline <- coef(concern_fit)
+concern_p_inline <- concern_fit$p.value
+
+# Party composition by class, indexed by class label (cols: dem_pct, rep_pct, diff, p)
+party_pct_inline <- as.matrix(party_class_tbl[, c("dem_pct", "rep_pct", "diff", "p")])
+rownames(party_pct_inline) <- party_class_tbl$class

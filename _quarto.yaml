@@ -5,6 +5,7 @@ project:
   output-dir: _output
   render:
     - energy-actors-trust.qmd
+    - supplemental-materials.qmd
 
 bibliography: references.bib
 csl: american-political-science-association.csl

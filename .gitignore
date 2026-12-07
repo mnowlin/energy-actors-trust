@@ -22,3 +22,6 @@ american-political-science-association.csl
 # manuscript is available without re-running R/Quarto; only the freeze cache
 # is ignored here.
 /_freeze/
+
+# zotero-cli agent skill (installed per-user in ~/.claude/skills)
+.claude/skills/

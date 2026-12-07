@@ -1,0 +1,42 @@
+---
+title: "Supplemental Materials: Who Does the Public Trust on Energy Issues?"
+bibliography: references.bib
+csl: american-political-science-association.csl
+fig-cap-location: top
+fontfamily: ebgaramond
+link-bibliography: false
+format:
+  html:
+    author:
+      - name: Matthew C. Nowlin
+        email: matthew.nowlin@uta.edu
+        corresponding: true
+        affiliations:
+          - name: University of Texas at Arlington
+            department: Department of Political Science
+  pdf:
+    author:
+      - name: "Matthew C. Nowlin^[Associate Professor, Department of Political Science, University of Texas at Arlington. Email: matthew.nowlin@uta.edu]"
+    include-in-header:
+      text: |
+        \usepackage{setspace}
+        \usepackage{dcolumn}
+        \usepackage{float}
+        \usepackage{amsmath}
+        \addtokomafont{disposition}{\rmfamily}
+  docx:
+    author:
+      - name: "Matthew C. Nowlin^[Associate Professor, Department of Political Science, University of Texas at Arlington. Email: matthew.nowlin@uta.edu]"
+    reference-doc: custom-reference-doc.docx
+---
+
+# Latent Class Model Selection
+
+```{r}
+#| label: tbl-lca-model-comparison
+#| tbl-cap: "Fit statistics for competing latent class solutions (k = 2-9)"
+lca_model_comparison <- read.csv("data/lca_model_comparison.csv")
+knitr::kable(lca_model_comparison,
+             col.names = c("Classes (k)", "BIC", "AIC", "Log-Likelihood",
+                           "Entropy", "Smallest Class (%)"))
+```

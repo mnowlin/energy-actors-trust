@@ -96,114 +96,16 @@ The contribution of this paper is a novel application of Latent Class Analysis t
 <h1>Data and Methods</h1>
 <section id="latent-class-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="latent-class-analysis">Latent Class Analysis</h2>
-<div class="cell">
-<div id="tbl-lca-model-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lca-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Fit statistics for competing latent class solutions (k = 2-9)
-</figcaption>
-<div aria-describedby="tbl-lca-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output-display">
-<table class="cell caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 17%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 21%">
-<col style="width: 11%">
-<col style="width: 27%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: right;">Classes (k)</th>
-<th style="text-align: right;">BIC</th>
-<th style="text-align: right;">AIC</th>
-<th style="text-align: right;">Log-Likelihood</th>
-<th style="text-align: right;">Entropy</th>
-<th style="text-align: right;">Smallest Class (%)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">84724.8</td>
-<td style="text-align: right;">84356.2</td>
-<td style="text-align: right;">-42117.1</td>
-<td style="text-align: right;">0.854</td>
-<td style="text-align: right;">39.9</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">81829.3</td>
-<td style="text-align: right;">81273.3</td>
-<td style="text-align: right;">-40544.6</td>
-<td style="text-align: right;">0.851</td>
-<td style="text-align: right;">14.1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">79640.5</td>
-<td style="text-align: right;">78897.1</td>
-<td style="text-align: right;">-39325.6</td>
-<td style="text-align: right;">0.853</td>
-<td style="text-align: right;">15.5</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">78886.7</td>
-<td style="text-align: right;">77956.0</td>
-<td style="text-align: right;">-38824.0</td>
-<td style="text-align: right;">0.847</td>
-<td style="text-align: right;">9.2</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">78283.5</td>
-<td style="text-align: right;">77165.5</td>
-<td style="text-align: right;">-38397.7</td>
-<td style="text-align: right;">0.845</td>
-<td style="text-align: right;">8.7</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">77872.1</td>
-<td style="text-align: right;">76566.7</td>
-<td style="text-align: right;">-38067.4</td>
-<td style="text-align: right;">0.832</td>
-<td style="text-align: right;">8.5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">77598.0</td>
-<td style="text-align: right;">76105.3</td>
-<td style="text-align: right;">-37805.7</td>
-<td style="text-align: right;">0.835</td>
-<td style="text-align: right;">7.5</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">77380.7</td>
-<td style="text-align: right;">75700.7</td>
-<td style="text-align: right;">-37572.3</td>
-<td style="text-align: right;">0.836</td>
-<td style="text-align: right;">6.3</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</figure>
-</div>
-</div>
 </section>
 </section>
 <section id="results" class="level1">
 <h1>Results</h1>
+<p>The four-class solution fits the data well (entropy = 0.85), and each class includes at least 15% of respondents. Fit statistics for the competing solutions are reported in Table 1 of the Supplemental Materials. <a href="#tbl-lca-class-sizes" class="quarto-xref">Table&nbsp;1</a> reports the size of each class, and <a href="#fig-lca-profile" class="quarto-xref">Figure&nbsp;1</a> shows the probability of high trust in each actor by class. The largest class, Trust in Scientists &amp; Environmental Groups (33.2%), is very likely to trust university scientists (0.92), environmental groups (0.74), and the National Academy of Sciences (0.70). This class is unlikely to trust elected officials, utilities, or the news media, and almost no one in it trusts the president. The Broad Institutional Trust class (26.5%) has a high probability of trusting scientists and federal agencies such as the EPA, DOE, and the national labs. It also shows moderate trust in state and local officials, utilities, and local news. The Generalized Low Trust class (24.7%) has a low probability of trusting any actor, though its trust in the president (0.22) is similar to that of the Broad Institutional Trust class (0.20). Finally, the Deep Distrust of All Actors class (15.5%) has almost no trust in any actor. The only exceptions are university scientists and environmental groups, and even those probabilities are low (0.16 and 0.17).</p>
 <div class="cell">
 <div id="tbl-lca-class-sizes" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lca-class-sizes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: Latent class sizes
+Table&nbsp;1: Latent class sizes
 </figcaption>
 <div aria-describedby="tbl-lca-class-sizes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -258,6 +160,63 @@ Figure&nbsp;1: Probability of high trust (7-10 on a 0-10 scale) in each actor, b
 </div>
 </div>
 <div class="cell">
+<div id="tbl-party-class" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-party-class-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Weighted percent of Democrats and Republicans in each trust class. Each party’s column sums to 100. Difference is Republicans minus Democrats; significance from a weighted linear probability model with robust standard errors († p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001). Independents are excluded.
+</figcaption>
+<div aria-describedby="tbl-party-class-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 21%">
+<col style="width: 22%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Class</th>
+<th style="text-align: right;">Democrats (n = 1753)</th>
+<th style="text-align: right;">Republicans (n = 894)</th>
+<th style="text-align: right;">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Trust in Scientists &amp; Environmental Groups</td>
+<td style="text-align: right;">44.9</td>
+<td style="text-align: right;">7.0</td>
+<td style="text-align: right;">-37.9***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Broad Institutional Trust</td>
+<td style="text-align: right;">28.4</td>
+<td style="text-align: right;">25.4</td>
+<td style="text-align: right;">-3.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Generalized Low Trust</td>
+<td style="text-align: right;">17.1</td>
+<td style="text-align: right;">43.4</td>
+<td style="text-align: right;">26.3***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Deep Distrust of All Actors</td>
+<td style="text-align: right;">9.5</td>
+<td style="text-align: right;">24.1</td>
+<td style="text-align: right;">14.6***</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><a href="#tbl-party-class" class="quarto-xref">Table&nbsp;2</a> shows the distribution of Democrats and Republicans across the four trust classes. Class membership differs sharply by party. Nearly half of Democrats (44.9%) belong to the Trust in Scientists &amp; Environmental Groups class, compared with only 7.0% of Republicans. In contrast, Republicans are more likely than Democrats to belong to the Generalized Low Trust class (43.4% versus 17.1%) and the Deep Distrust of All Actors class (24.1% versus 9.5%). Each of these differences is statistically significant (p &lt; .001). The Broad Institutional Trust class is the exception, as it includes similar shares of Democrats (28.4%) and Republicans (25.4%), and the difference is not significant (p = .155). This suggests that broad trust in energy actors is likely not a partisan phenomenon, while selective trust in scientists and environmental groups and generalized distrust are divided along party lines.</p>
+<p><a href="#tbl-mnl" class="quarto-xref">Table&nbsp;3</a> reports the multinomial logit estimates of class membership, with Trust in Scientists &amp; Environmental Groups as the reference category. Political beliefs are the most consistent predictors. Trump approval is positively associated with membership in all three classes relative to the reference class. Republicans are more likely to belong to the Broad Institutional Trust and Generalized Low Trust classes. Democrats are less likely to belong to the Generalized Low Trust and Deep Distrust classes. Demographics play a smaller role. Older respondents are somewhat more likely to belong to the Broad Institutional Trust and Generalized Low Trust classes, and white respondents are less likely to belong to either. College graduates and higher-income respondents are less likely to belong to the Deep Distrust class, and higher-income respondents are also less likely to belong to the Generalized Low Trust class. There is also weaker evidence that men (p = .071) and college graduates (p = .055) are less likely to belong to the Generalized Low Trust class.</p>
+<div class="cell">
 <div id="tbl-mnl" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mnl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -294,7 +253,7 @@ Table&nbsp;3: Multinomial logit coefficient estimates predicting trust-class mem
 <td>(0.296)</td>
 </tr>
 <tr class="odd">
-<td>age</td>
+<td>Age</td>
 <td>0.007*</td>
 <td>0.008*</td>
 <td>0.004</td>
@@ -306,7 +265,7 @@ Table&nbsp;3: Multinomial logit coefficient estimates predicting trust-class mem
 <td>(0.004)</td>
 </tr>
 <tr class="odd">
-<td>male</td>
+<td>Male</td>
 <td>0.109</td>
 <td>-0.205†</td>
 <td>-0.179</td>
@@ -318,7 +277,7 @@ Table&nbsp;3: Multinomial logit coefficient estimates predicting trust-class mem
 <td>(0.125)</td>
 </tr>
 <tr class="odd">
-<td>white</td>
+<td>White</td>
 <td>-0.425***</td>
 <td>-0.450***</td>
 <td>-0.186</td>
@@ -330,7 +289,7 @@ Table&nbsp;3: Multinomial logit coefficient estimates predicting trust-class mem
 <td>(0.138)</td>
 </tr>
 <tr class="odd">
-<td>college</td>
+<td>College</td>
 <td>-0.034</td>
 <td>-0.234†</td>
 <td>-0.387**</td>
@@ -342,7 +301,7 @@ Table&nbsp;3: Multinomial logit coefficient estimates predicting trust-class mem
 <td>(0.137)</td>
 </tr>
 <tr class="odd">
-<td>inc</td>
+<td>Income</td>
 <td>0.003</td>
 <td>-0.055*</td>
 <td>-0.086***</td>
@@ -354,7 +313,7 @@ Table&nbsp;3: Multinomial logit coefficient estimates predicting trust-class mem
 <td>(0.026)</td>
 </tr>
 <tr class="odd">
-<td>democrat</td>
+<td>Democrat</td>
 <td>0.304</td>
 <td>-0.657***</td>
 <td>-1.247***</td>
@@ -366,7 +325,7 @@ Table&nbsp;3: Multinomial logit coefficient estimates predicting trust-class mem
 <td>(0.203)</td>
 </tr>
 <tr class="odd">
-<td>republican</td>
+<td>Republican</td>
 <td>0.693**</td>
 <td>0.495*</td>
 <td>0.351</td>
@@ -378,7 +337,7 @@ Table&nbsp;3: Multinomial logit coefficient estimates predicting trust-class mem
 <td>(0.224)</td>
 </tr>
 <tr class="odd">
-<td>trump.approval</td>
+<td>Trump Approval</td>
 <td>0.933***</td>
 <td>1.083***</td>
 <td>0.857***</td>
@@ -437,6 +396,7 @@ Table&nbsp;3: Multinomial logit coefficient estimates predicting trust-class mem
 </figure>
 </div>
 </div>
+<p>As a validity check, <a href="#tbl-concern" class="quarto-xref">Table&nbsp;4</a> reports a weighted regression predicting concern about pollution from trust-class membership, controlling for demographics and political beliefs. Compared with the Trust in Scientists &amp; Environmental Groups class, members of the Generalized Low Trust class are less concerned about pollution (b = -0.83), and members of the Deep Distrust class are even less concerned (b = -1.29) on the 0-10 scale. Concern in the Broad Institutional Trust class does not differ from the reference class. These differences hold net of partisanship and Trump approval, both of which are negatively associated with concern. This suggests the classes capture something beyond political identity. The pattern is likely because respondents who trust scientists and environmental groups are more receptive to information about environmental risk.</p>
 <div class="cell">
 <div id="tbl-concern" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -447,7 +407,7 @@ Table&nbsp;4: Validity check: weighted regression predicting concern about pollu
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 56%">
+<col style="width: 41%">
 <col style="width: 36%">
 </colgroup>
 <thead>
@@ -466,7 +426,7 @@ Table&nbsp;4: Validity check: weighted regression predicting concern about pollu
 <td>(0.266)</td>
 </tr>
 <tr class="odd">
-<td>age</td>
+<td>Age</td>
 <td>0.004</td>
 </tr>
 <tr class="even">
@@ -474,7 +434,7 @@ Table&nbsp;4: Validity check: weighted regression predicting concern about pollu
 <td>(0.004)</td>
 </tr>
 <tr class="odd">
-<td>male</td>
+<td>Male</td>
 <td>-0.516***</td>
 </tr>
 <tr class="even">
@@ -482,7 +442,7 @@ Table&nbsp;4: Validity check: weighted regression predicting concern about pollu
 <td>(0.112)</td>
 </tr>
 <tr class="odd">
-<td>white</td>
+<td>White</td>
 <td>-0.124</td>
 </tr>
 <tr class="even">
@@ -490,7 +450,7 @@ Table&nbsp;4: Validity check: weighted regression predicting concern about pollu
 <td>(0.123)</td>
 </tr>
 <tr class="odd">
-<td>college</td>
+<td>College</td>
 <td>0.224*</td>
 </tr>
 <tr class="even">
@@ -498,7 +458,7 @@ Table&nbsp;4: Validity check: weighted regression predicting concern about pollu
 <td>(0.109)</td>
 </tr>
 <tr class="odd">
-<td>inc</td>
+<td>Income</td>
 <td>-0.034</td>
 </tr>
 <tr class="even">
@@ -506,7 +466,7 @@ Table&nbsp;4: Validity check: weighted regression predicting concern about pollu
 <td>(0.021)</td>
 </tr>
 <tr class="odd">
-<td>democrat</td>
+<td>Democrat</td>
 <td>0.082</td>
 </tr>
 <tr class="even">
@@ -514,7 +474,7 @@ Table&nbsp;4: Validity check: weighted regression predicting concern about pollu
 <td>(0.164)</td>
 </tr>
 <tr class="odd">
-<td>republican</td>
+<td>Republican</td>
 <td>-0.831***</td>
 </tr>
 <tr class="even">
@@ -522,7 +482,7 @@ Table&nbsp;4: Validity check: weighted regression predicting concern about pollu
 <td>(0.198)</td>
 </tr>
 <tr class="odd">
-<td>trump.approval</td>
+<td>Trump Approval</td>
 <td>-0.312***</td>
 </tr>
 <tr class="even">
@@ -530,7 +490,7 @@ Table&nbsp;4: Validity check: weighted regression predicting concern about pollu
 <td>(0.065)</td>
 </tr>
 <tr class="odd">
-<td>trust_classBroad Institutional Trust</td>
+<td>Broad Institutional Trust</td>
 <td>0.118</td>
 </tr>
 <tr class="even">
@@ -538,7 +498,7 @@ Table&nbsp;4: Validity check: weighted regression predicting concern about pollu
 <td>(0.137)</td>
 </tr>
 <tr class="odd">
-<td>trust_classGeneralized Low Trust</td>
+<td>Generalized Low Trust</td>
 <td>-0.835***</td>
 </tr>
 <tr class="even">
@@ -546,7 +506,7 @@ Table&nbsp;4: Validity check: weighted regression predicting concern about pollu
 <td>(0.153)</td>
 </tr>
 <tr class="odd">
-<td>trust_classDeep Distrust of All Actors</td>
+<td>Deep Distrust of All Actors</td>
 <td>-1.287***</td>
 </tr>
 <tr class="even">
@@ -589,6 +549,7 @@ Table&nbsp;4: Validity check: weighted regression predicting concern about pollu
 </figure>
 </div>
 </div>
+<p>In the next section, I discuss the implications of these findings.</p>
 </section>
 <section id="discussion" class="level1">
 <h1>Discussion</h1>

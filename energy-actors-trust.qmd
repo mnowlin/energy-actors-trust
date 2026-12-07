@@ -52,16 +52,9 @@ In this paper, I examine the patterns of whom the US public trusts with regard t
 
 ## Latent Class Analysis
 
-```{r}
-#| label: tbl-lca-model-comparison
-#| tbl-cap: "Fit statistics for competing latent class solutions (k = 2-9)"
-lca_model_comparison <- read.csv("data/lca_model_comparison.csv")
-knitr::kable(lca_model_comparison,
-             col.names = c("Classes (k)", "BIC", "AIC", "Log-Likelihood",
-                           "Entropy", "Smallest Class (%)"))
-```
-
 # Results
+
+The four-class solution fits the data well (entropy = `r fmt_n(lca_entropy)`), and each class includes at least `r floor(min(lca_class_size_tbl$pct))`% of respondents. Fit statistics for the competing solutions are reported in Table 1 of the Supplemental Materials. @tbl-lca-class-sizes reports the size of each class, and @fig-lca-profile shows the probability of high trust in each actor by class. The largest class, Trust in Scientists & Environmental Groups (`r class_pct_inline["Trust in Scientists & Environmental Groups"]`%), is very likely to trust university scientists (`r fmt_n(prob_high_inline["Trust in Scientists & Environmental Groups", "trust.university.scientists"])`), environmental groups (`r fmt_n(prob_high_inline["Trust in Scientists & Environmental Groups", "trust.env.groups"])`), and the National Academy of Sciences (`r fmt_n(prob_high_inline["Trust in Scientists & Environmental Groups", "trust.nas"])`). This class is unlikely to trust elected officials, utilities, or the news media, and almost no one in it trusts the president. The Broad Institutional Trust class (`r class_pct_inline["Broad Institutional Trust"]`%) has a high probability of trusting scientists and federal agencies such as the EPA, DOE, and the national labs. It also shows moderate trust in state and local officials, utilities, and local news. The Generalized Low Trust class (`r class_pct_inline["Generalized Low Trust"]`%) has a low probability of trusting any actor, though its trust in the president (`r fmt_n(prob_high_inline["Generalized Low Trust", "trust.president"])`) is similar to that of the Broad Institutional Trust class (`r fmt_n(prob_high_inline["Broad Institutional Trust", "trust.president"])`). Finally, the Deep Distrust of All Actors class (`r class_pct_inline["Deep Distrust of All Actors"]`%) has almost no trust in any actor. The only exceptions are university scientists and environmental groups, and even those probabilities are low (`r fmt_n(prob_high_inline["Deep Distrust of All Actors", "trust.university.scientists"])` and `r fmt_n(prob_high_inline["Deep Distrust of All Actors", "trust.env.groups"])`).
 
 ```{r}
 #| label: tbl-lca-class-sizes
@@ -77,20 +70,49 @@ lca_profile_plot
 ```
 
 ```{r}
+#| label: tbl-party-class
+#| tbl-cap: "Weighted percent of Democrats and Republicans in each trust class. Each party's column sums to 100. Difference is Republicans minus Democrats; significance from a weighted linear probability model with robust standard errors († p < 0.1, * p < 0.05, ** p < 0.01, *** p < 0.001). Independents are excluded."
+knitr::kable(party_class_display,
+             col.names = c("Class",
+                           paste0("Democrats (n = ", party_n["dem"], ")"),
+                           paste0("Republicans (n = ", party_n["rep"], ")"),
+                           "Difference"),
+             align = "lrrr")
+```
+
+@tbl-party-class shows the distribution of Democrats and Republicans across the four trust classes. Class membership differs sharply by party. Nearly half of Democrats (`r fmt_n(party_pct_inline["Trust in Scientists & Environmental Groups", "dem_pct"], 1)`%) belong to the Trust in Scientists & Environmental Groups class, compared with only `r fmt_n(party_pct_inline["Trust in Scientists & Environmental Groups", "rep_pct"], 1)`% of Republicans. In contrast, Republicans are more likely than Democrats to belong to the Generalized Low Trust class (`r fmt_n(party_pct_inline["Generalized Low Trust", "rep_pct"], 1)`% versus `r fmt_n(party_pct_inline["Generalized Low Trust", "dem_pct"], 1)`%) and the Deep Distrust of All Actors class (`r fmt_n(party_pct_inline["Deep Distrust of All Actors", "rep_pct"], 1)`% versus `r fmt_n(party_pct_inline["Deep Distrust of All Actors", "dem_pct"], 1)`%). Each of these differences is statistically significant (p < .001). The Broad Institutional Trust class is the exception, as it includes similar shares of Democrats (`r fmt_n(party_pct_inline["Broad Institutional Trust", "dem_pct"], 1)`%) and Republicans (`r fmt_n(party_pct_inline["Broad Institutional Trust", "rep_pct"], 1)`%), and the difference is not significant (p = `r fmt_p(party_pct_inline["Broad Institutional Trust", "p"])`). This suggests that broad trust in energy actors is likely not a partisan phenomenon, while selective trust in scientists and environmental groups and generalized distrust are divided along party lines.
+
+@tbl-mnl reports the multinomial logit estimates of class membership, with Trust in Scientists & Environmental Groups as the reference category. Political beliefs are the most consistent predictors. Trump approval is positively associated with membership in all three classes relative to the reference class. Republicans are more likely to belong to the Broad Institutional Trust and Generalized Low Trust classes. Democrats are less likely to belong to the Generalized Low Trust and Deep Distrust classes. Demographics play a smaller role. Older respondents are somewhat more likely to belong to the Broad Institutional Trust and Generalized Low Trust classes, and white respondents are less likely to belong to either. College graduates and higher-income respondents are less likely to belong to the Deep Distrust class, and higher-income respondents are also less likely to belong to the Generalized Low Trust class. There is also weaker evidence that men (p = `r fmt_p(mnl_p_inline["Generalized Low Trust", "male"])`) and college graduates (p = `r fmt_p(mnl_p_inline["Generalized Low Trust", "college"])`) are less likely to belong to the Generalized Low Trust class.
+
+```{r}
 #| label: tbl-mnl
 #| tbl-cap: "Multinomial logit coefficient estimates predicting trust-class membership (reference class: Trust in Scientists & Environmental Groups, 33.2%). Standard errors are in parentheses."
 sig_stars <- c("†" = 0.1, "*" = 0.05, "**" = 0.01, "***" = 0.001)
+coef_labels <- c("age" = "Age", "male" = "Male", "white" = "White",
+                 "college" = "College", "inc" = "Income",
+                 "democrat" = "Democrat", "republican" = "Republican",
+                 "trump.approval" = "Trump Approval")
+rename_terms <- function(x) {
+  x <- sub("^trust_class", "", x)
+  ifelse(x %in% names(coef_labels), coef_labels[x], x)
+}
 modelsummary::modelsummary(list(" " = mnl_fit), output = "markdown",
                             statistic = "std.error", stars = sig_stars,
-                            shape = term ~ response)
+                            shape = term ~ response,
+                            coef_rename = rename_terms)
 ```
+
+As a validity check, @tbl-concern reports a weighted regression predicting concern about pollution from trust-class membership, controlling for demographics and political beliefs. Compared with the Trust in Scientists & Environmental Groups class, members of the Generalized Low Trust class are less concerned about pollution (b = `r fmt_n(concern_coef_inline["trust_classGeneralized Low Trust"])`), and members of the Deep Distrust class are even less concerned (b = `r fmt_n(concern_coef_inline["trust_classDeep Distrust of All Actors"])`) on the 0-10 scale. Concern in the Broad Institutional Trust class does not differ from the reference class. These differences hold net of partisanship and Trump approval, both of which are negatively associated with concern. This suggests the classes capture something beyond political identity. The pattern is likely because respondents who trust scientists and environmental groups are more receptive to information about environmental risk.
 
 ```{r}
 #| label: tbl-concern
 #| tbl-cap: "Validity check: weighted regression predicting concern about pollution from trust-class membership"
 modelsummary::modelsummary(list("Concern about Pollution" = concern_fit), output = "markdown",
-                            statistic = "std.error", stars = sig_stars)
+                            statistic = "std.error", stars = sig_stars,
+                            coef_rename = rename_terms)
 ```
+
+In the next section, I discuss the implications of these findings.
 
 # Discussion
 

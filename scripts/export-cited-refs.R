@@ -16,6 +16,7 @@ out_csl <- "american-political-science-association.csl"
 # --- 1. Collect citation keys from every manuscript source -----------------
 src <- c(
   "energy-actors-trust.qmd",
+  "supplemental-materials.qmd",
   list.files("notebooks",  pattern = "\\.qmd$", full.names = TRUE)
 )
 src <- src[file.exists(src)]

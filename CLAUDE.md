@@ -7,8 +7,6 @@ You are to help me with the R code and managing the github repository for this p
 
 I use a .qmd file for the manuscript and all text and code needs to produce an html, pdf, and docx document. The `export-cited-refs.R` file is code to pull cited references from a master bibliography to create a project-specific bibliography 
 
-Use paperpush to help when submitting a manuscript: /paperpush-plugin:paperpush-prepare-submission 
-
 ## Set up project 
 When I say “set-up [project name]”:
 1. Copy all contents from the project-files template directory (local-only path; not stored in this public repo — see Claude Code's saved reference memory for the path). 

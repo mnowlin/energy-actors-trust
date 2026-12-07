@@ -26,6 +26,39 @@ political identity, and demographic controls.
 
 ## Session History
 
+### Session 4 — 2026-12-07 (Supplemental materials; party-by-class table; Results draft; Zotero)
+
+- Created `supplemental-materials.qmd` (same YAML as the manuscript; renders
+  to HTML/PDF/DOCX) and moved the LCA fit-statistics table
+  (`tbl-lca-model-comparison`) there from the manuscript. Added it to the
+  `_quarto.yaml` render list and to the source list in
+  `scripts/export-cited-refs.R`. Dropped `\normalem` from its PDF header
+  (needs `ulem`, which only loads when a document uses strikeout).
+- The renv library was mostly empty after the R 4.6 upgrade; ran
+  `renv::restore()` (no lockfile changes).
+- Relabeled model terms in `tbl-mnl` and `tbl-concern` via a shared
+  `coef_labels` / `rename_terms()` in the `tbl-mnl` chunk (e.g., `inc` ->
+  Income, `trump.approval` -> Trump Approval; `trust_class` prefix stripped).
+- Added `tbl-party-class` (new section 2b of `analysis.R`): weighted percent
+  of Democrats and Republicans in each class, with class-by-class weighted
+  LPM tests (class indicator ~ Republican, partisans only, HC1). Democrats
+  are concentrated in Trust in Scientists & Environmental Groups;
+  Republicans in Generalized Low Trust and Deep Distrust (all p < .001);
+  Broad Institutional Trust does not differ by party (p = .155).
+- Drafted Results text (class profiles, party table, multinomial logit
+  including marginal .05 < p < .10 findings, concern validity check) and
+  added it to the manuscript at the user's request. All numbers use inline
+  R; helper objects (`fmt_p()`, `fmt_n()`, `class_pct_inline`,
+  `prob_high_inline`, `mnl_p_inline`, `concern_coef_inline`,
+  `party_pct_inline`) are in section 4 of `analysis.R`.
+- Open items: confirm `trump.approval` direction (text assumes higher =
+  more approval); `tbl-mnl` caption still hard-codes 33.2%; the multinomial
+  logit paragraph partly repeats the party-table paragraph.
+- Zotero: added 71 trust/energy references to the
+  `0-Projects/energy-actors-trust` collection; upgraded zotero-mcp to
+  0.17.5, installed the zotero-cli skill (project copy git-ignored via
+  `.claude/skills/`), and authorized local write access.
+
 ### Session 3 — 2026-09-14 (LCA of trust in energy actors; multinomial logit; concern validity check)
 
 - Initialized `renv` for the project (wasn't set up yet) and snapshotted

@@ -15,6 +15,7 @@ demographic controls.
 
 ```
 energy-actors-trust.qmd              Manuscript source (renders to HTML, PDF, DOCX)
+supplemental-materials.qmd           Supplemental materials (e.g., LCA fit statistics)
 _quarto.yaml                         Quarto project config
 _output/                             Rendered HTML/PDF/DOCX (tracked in git)
 custom-reference-doc.docx            Word reference template used for the DOCX output
@@ -23,7 +24,9 @@ renv.lock, renv/, .Rprofile          renv: locked package versions for reproduci
 scripts/
   analysis.R                         Sourced by the qmd: LCA of trust in energy actors,
                                        multinomial logit (class ~ demographics/politics),
-                                       and a concern-about-pollution validity check
+                                       party composition of each class, a
+                                       concern-about-pollution validity check, and
+                                       objects used by inline R in the text
   lca-model-selection.R              Standalone (not sourced by the qmd -- slow): compares
                                        LCA solutions k = 2-9, regenerates the csv below
   export-cited-refs.R                Pre-render step: trims the master .bib to cited keys
@@ -40,7 +43,7 @@ Uses `renv` to lock package versions (`poLCA`, `nnet`, `estimatr`,
 `modelsummary`, `broom`, `gt`, `dplyr`, `tidyr`, `ggplot2`). Run
 `renv::restore()` to install the locked versions.
 
-- **Manuscript:** `quarto render` → outputs to `_output/`
+- **Manuscript + supplement:** `quarto render` → outputs to `_output/`
   (HTML, PDF, and DOCX; the DOCX uses `custom-reference-doc.docx`)
 - **Analysis only:** `Rscript scripts/analysis.R` builds the analysis
   objects (LCA fit, multinomial logit, concern validity-check regression)
