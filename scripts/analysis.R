@@ -142,6 +142,7 @@ energy_actors_data$trust_class_pct <- factor(
   levels = level_order_pct
 )
 
+# trump.approval: 1-5, higher = more approval of Trump (confirmed by author)
 mnl_fit <- multinom(
   trust_class_pct ~ age + male + white + college + inc +
     democrat + republican + trump.approval,

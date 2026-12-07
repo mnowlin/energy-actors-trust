@@ -1,0 +1,481 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage[]{ebgaramond}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{float}
+\usepackage{tabularray}
+\usepackage[normalem]{ulem}
+\usepackage{graphicx}
+\usepackage{rotating}
+\UseTblrLibrary{siunitx}
+\NewTableCommand{\tinytableDefineColor}[3]{\definecolor{#1}{#2}{#3}}
+\newcommand{\tinytableTabularrayUnderline}[1]{\underline{#1}}
+\newcommand{\tinytableTabularrayStrikeout}[1]{\sout{#1}}
+\usepackage{setspace}
+\usepackage{dcolumn}
+\usepackage{float}
+\usepackage{amsmath}
+\addtokomafont{disposition}{\rmfamily}
+\normalem
+\KOMAoption{captions}{tableheading,figureheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Who Does the Public Trust on Energy Issues?},
+  pdfauthor={Matthew C. Nowlin},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Who Does the Public Trust on Energy Issues?}
+\author{Matthew C. Nowlin\footnote{Associate Professor, Department of
+  Political Science, University of Texas at Arlington. Email:
+  matthew.nowlin@uta.edu}}
+\date{}
+\begin{document}
+\maketitle
+
+
+\section{Introduction}\label{introduction}
+
+In this paper, I examine the patterns of whom the US public trusts with
+regard to energy policy. Specifically, I use Latent Class Analysis (LCA)
+to demonstrate those patterns. Next, I examine how demographics and
+political beliefs are associated with specific classes of trust who are
+highly trusted. Finally, I explore if demographics, political beliefs,
+and classes of trusted actors are associated with concern regarding
+several energy policy issues.
+
+\section{Public Trust in Policy
+Actors}\label{public-trust-in-policy-actors}
+
+\section{Data and Methods}\label{data-and-methods}
+
+\subsection{Latent Class Analysis}\label{latent-class-analysis}
+
+\section{Results}\label{results}
+
+The four-class solution fits the data well (entropy = 0.85), and each
+class includes at least 15\% of respondents. Fit statistics for the
+competing solutions are reported in Table 1 of the Supplemental
+Materials. Table~\ref{tbl-lca-class-sizes} reports the size of each
+class, and Figure~\ref{fig-lca-profile} shows the probability of high
+trust in each actor by class. The largest class, Trust in Scientists \&
+Environmental Groups (33.2\%), is very likely to trust university
+scientists (0.92), environmental groups (0.74), and the National Academy
+of Sciences (0.70). This class is unlikely to trust elected officials,
+utilities, or the news media, and almost no one in it trusts the
+president. The Broad Institutional Trust class (26.5\%) has a high
+probability of trusting scientists and federal agencies such as the EPA,
+DOE, and the national labs. It also shows moderate trust in state and
+local officials, utilities, and local news. The Generalized Low Trust
+class (24.7\%) has a low probability of trusting any actor, though its
+trust in the president (0.22) is similar to that of the Broad
+Institutional Trust class (0.20). Finally, the Deep Distrust of All
+Actors class (15.5\%) has almost no trust in any actor. The only
+exceptions are university scientists and environmental groups, and even
+those probabilities are low (0.16 and 0.17).
+
+{
+
+\begin{longtable}[]{@{}lrr@{}}
+
+\caption{\label{tbl-lca-class-sizes}Latent class sizes}
+
+\tabularnewline
+
+\toprule\noalign{}
+Class & N & Percent \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Trust in Scientists \& Environmental Groups & 1035 & 33.2 \\
+Broad Institutional Trust & 824 & 26.5 \\
+Generalized Low Trust & 770 & 24.7 \\
+Deep Distrust of All Actors & 484 & 15.5 \\
+
+\end{longtable}
+
+}
+
+\begin{figure}
+
+\caption{\label{fig-lca-profile}Probability of high trust (7-10 on a
+0-10 scale) in each actor, by latent class}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{energy-actors-trust_files/figure-pdf/fig-lca-profile-1.pdf}}
+
+}
+
+\end{figure}%
+
+{
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4433}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2165}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2268}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1134}}@{}}
+
+\caption{\label{tbl-party-class}Weighted percent of Democrats and
+Republicans in each trust class. Each party's column sums to 100.
+Difference is Republicans minus Democrats; significance from a weighted
+linear probability model with robust standard errors († p \textless{}
+0.1, * p \textless{} 0.05, ** p \textless{} 0.01, *** p \textless{}
+0.001). Independents are excluded.}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Democrats (n = 1753)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Republicans (n = 894)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Difference
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Trust in Scientists \& Environmental Groups & 44.9 & 7.0 & -37.9*** \\
+Broad Institutional Trust & 28.4 & 25.4 & -3.0 \\
+Generalized Low Trust & 17.1 & 43.4 & 26.3*** \\
+Deep Distrust of All Actors & 9.5 & 24.1 & 14.6*** \\
+
+\end{longtable}
+
+}
+
+Table~\ref{tbl-party-class} shows the distribution of Democrats and
+Republicans across the four trust classes. Class membership differs
+sharply by party. Nearly half of Democrats (44.9\%) belong to the Trust
+in Scientists \& Environmental Groups class, compared with only 7.0\% of
+Republicans. In contrast, Republicans are more likely than Democrats to
+belong to the Generalized Low Trust class (43.4\% versus 17.1\%) and the
+Deep Distrust of All Actors class (24.1\% versus 9.5\%). Each of these
+differences is statistically significant (p \textless{} .001). The Broad
+Institutional Trust class is the exception, as it includes similar
+shares of Democrats (28.4\%) and Republicans (25.4\%), and the
+difference is not significant (p = .155). This suggests that broad trust
+in energy actors is likely not a partisan phenomenon, while selective
+trust in scientists and environmental groups and generalized distrust
+are divided along party lines.
+
+Table~\ref{tbl-mnl} reports the multinomial logit estimates of class
+membership, with Trust in Scientists \& Environmental Groups as the
+reference category. Political beliefs are the most consistent
+predictors. Trump approval is positively associated with membership in
+all three classes relative to the reference class. Demographics play a
+smaller role. Older respondents are somewhat more likely to belong to
+the Broad Institutional Trust and Generalized Low Trust classes, and
+white respondents are less likely to belong to either. College graduates
+and higher-income respondents are less likely to belong to the Deep
+Distrust class, and higher-income respondents are also less likely to
+belong to the Generalized Low Trust class. There is also weaker evidence
+that men (p = .071) and college graduates (p = .055) are less likely to
+belong to the Generalized Low Trust class.
+
+{
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1360}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2880}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2560}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3040}}@{}}
+
+\caption{\label{tbl-mnl}Multinomial logit coefficient estimates
+predicting trust-class membership (reference class: Trust in Scientists
+\& Environmental Groups, 33.2\%). Standard errors are in parentheses.}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Broad Institutional Trust (26.5\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Generalized Low Trust (24.7\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Deep Distrust of All Actors (15.5\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\midrule\noalign{}
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.9840} + 6\tabcolsep}@{}}{%
+† p \textless{} 0.1, * p \textless{} 0.05, ** p \textless{} 0.01, *** p
+\textless{} 0.001} \\
+\bottomrule\noalign{}
+\endlastfoot
+(Intercept) & -1.991*** & -1.331*** & -0.813** \\
+& (0.290) & (0.282) & (0.296) \\
+Age & 0.007* & 0.008* & 0.004 \\
+& (0.003) & (0.004) & (0.004) \\
+Male & 0.109 & -0.205† & -0.179 \\
+& (0.108) & (0.113) & (0.125) \\
+White & -0.425*** & -0.450*** & -0.186 \\
+& (0.118) & (0.124) & (0.138) \\
+College & -0.034 & -0.234† & -0.387** \\
+& (0.114) & (0.122) & (0.137) \\
+Income & 0.003 & -0.055* & -0.086*** \\
+& (0.021) & (0.023) & (0.026) \\
+Democrat & 0.304 & -0.657*** & -1.247*** \\
+& (0.205) & (0.193) & (0.203) \\
+Republican & 0.693** & 0.495* & 0.351 \\
+& (0.235) & (0.218) & (0.224) \\
+Trump Approval & 0.933*** & 1.083*** & 0.857*** \\
+& (0.079) & (0.079) & (0.082) \\
+Num.Obs. & 3113 & & \\
+R2 & 0.125 & & \\
+R2 Adj. & 0.119 & & \\
+AIC & 7510.4 & & \\
+BIC & 7673.6 & & \\
+RMSE & 0.40 & & \\
+
+\end{longtable}
+
+}
+
+As a validity check, Table~\ref{tbl-concern} reports a weighted
+regression predicting concern about pollution from trust-class
+membership, controlling for demographics and political beliefs. Compared
+with the Trust in Scientists \& Environmental Groups class, members of
+the Generalized Low Trust class are less concerned about pollution (b =
+-0.83), and members of the Deep Distrust class are even less concerned
+(b = -1.29) on the 0-10 scale. Concern in the Broad Institutional Trust
+class does not differ from the reference class. These differences hold
+net of partisanship and Trump approval, both of which are negatively
+associated with concern. This suggests the classes capture something
+beyond political identity. The pattern is likely because respondents who
+trust scientists and environmental groups are more receptive to
+information about environmental risk.
+
+{
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4167}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3611}}@{}}
+
+\caption{\label{tbl-concern}Validity check: weighted regression
+predicting concern about pollution from trust-class membership}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Concern about Pollution
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\midrule\noalign{}
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7778} + 2\tabcolsep}@{}}{%
+† p \textless{} 0.1, * p \textless{} 0.05, ** p \textless{} 0.01, *** p
+\textless{} 0.001} \\
+\bottomrule\noalign{}
+\endlastfoot
+(Intercept) & 7.856*** \\
+& (0.266) \\
+Age & 0.004 \\
+& (0.004) \\
+Male & -0.516*** \\
+& (0.112) \\
+White & -0.124 \\
+& (0.123) \\
+College & 0.224* \\
+& (0.109) \\
+Income & -0.034 \\
+& (0.021) \\
+Democrat & 0.082 \\
+& (0.164) \\
+Republican & -0.831*** \\
+& (0.198) \\
+Trump Approval & -0.312*** \\
+& (0.065) \\
+Broad Institutional Trust & 0.118 \\
+& (0.137) \\
+Generalized Low Trust & -0.835*** \\
+& (0.153) \\
+Deep Distrust of All Actors & -1.287*** \\
+& (0.199) \\
+Num.Obs. & 3113 \\
+R2 & 0.194 \\
+R2 Adj. & 0.191 \\
+AIC & 15144.8 \\
+BIC & 15223.4 \\
+RMSE & 2.42 \\
+
+\end{longtable}
+
+}
+
+In the next section, I discuss the implications of these findings.
+
+\section{Discussion}\label{discussion}
+
+\section{Conclusion}\label{conclusion}
+
+\newpage
+
+\section{References}\label{references}
+
+
+
+
+\end{document}

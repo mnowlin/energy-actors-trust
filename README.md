@@ -44,6 +44,8 @@ Uses `renv` to lock package versions (`poLCA`, `nnet`, `estimatr`,
 `renv::restore()` to install the locked versions.
 
 - **Manuscript + supplement:** `quarto render` → outputs to `_output/`
+  (render the whole project; rendering a single .qmd can delete the HTML's
+  `_files/libs/` support files)
   (HTML, PDF, and DOCX; the DOCX uses `custom-reference-doc.docx`)
 - **Analysis only:** `Rscript scripts/analysis.R` builds the analysis
   objects (LCA fit, multinomial logit, concern validity-check regression)

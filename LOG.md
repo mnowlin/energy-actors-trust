@@ -51,9 +51,14 @@ political identity, and demographic controls.
   R; helper objects (`fmt_p()`, `fmt_n()`, `class_pct_inline`,
   `prob_high_inline`, `mnl_p_inline`, `concern_coef_inline`,
   `party_pct_inline`) are in section 4 of `analysis.R`.
-- Open items: confirm `trump.approval` direction (text assumes higher =
-  more approval); `tbl-mnl` caption still hard-codes 33.2%; the multinomial
-  logit paragraph partly repeats the party-table paragraph.
+- Confirmed with user: `trump.approval` (1-5) is coded so higher = more
+  approval of Trump, as the Results text assumes.
+- Trimmed the party sentences from the multinomial logit paragraph (now
+  covered by the party-table paragraph).
+- Rendering a single file (`quarto render energy-actors-trust.qmd`) deleted
+  the HTML's `_files/libs/` support files; render the whole project
+  (`quarto render`) instead.
+- Open item: `tbl-mnl` caption still hard-codes 33.2%.
 - Zotero: added 71 trust/energy references to the
   `0-Projects/energy-actors-trust` collection; upgraded zotero-mcp to
   0.17.5, installed the zotero-cli skill (project copy git-ignored via
