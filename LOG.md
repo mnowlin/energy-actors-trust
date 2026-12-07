@@ -58,7 +58,8 @@ political identity, and demographic controls.
 - Rendering a single file (`quarto render energy-actors-trust.qmd`) deleted
   the HTML's `_files/libs/` support files; render the whole project
   (`quarto render`) instead.
-- Open item: `tbl-mnl` caption still hard-codes 33.2%.
+- `tbl-mnl` caption is now built in `analysis.R` (`mnl_caption`) so the
+  reference class name and size are computed (`tbl-cap: !expr mnl_caption`).
 - Zotero: added 71 trust/energy references to the
   `0-Projects/energy-actors-trust` collection; upgraded zotero-mcp to
   0.17.5, installed the zotero-cli skill (project copy git-ignored via

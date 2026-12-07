@@ -228,3 +228,10 @@ concern_p_inline <- concern_fit$p.value
 # Party composition by class, indexed by class label (cols: dem_pct, rep_pct, diff, p)
 party_pct_inline <- as.matrix(party_class_tbl[, c("dem_pct", "rep_pct", "diff", "p")])
 rownames(party_pct_inline) <- party_class_tbl$class
+
+# Caption for tbl-mnl, with the reference class's size computed
+mnl_caption <- paste0(
+  "Multinomial logit coefficient estimates predicting trust-class membership ",
+  "(reference class: ", level_order[1], ", ", class_pct_inline[level_order[1]],
+  "%). Standard errors are in parentheses."
+)

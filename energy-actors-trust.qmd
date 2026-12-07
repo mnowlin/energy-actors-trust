@@ -86,7 +86,7 @@ knitr::kable(party_class_display,
 
 ```{r}
 #| label: tbl-mnl
-#| tbl-cap: "Multinomial logit coefficient estimates predicting trust-class membership (reference class: Trust in Scientists & Environmental Groups, 33.2%). Standard errors are in parentheses."
+#| tbl-cap: !expr mnl_caption
 sig_stars <- c("†" = 0.1, "*" = 0.05, "**" = 0.01, "***" = 0.001)
 coef_labels <- c("age" = "Age", "male" = "Male", "white" = "White",
                  "college" = "College", "inc" = "Income",
