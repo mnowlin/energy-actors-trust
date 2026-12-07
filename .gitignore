@@ -30,3 +30,8 @@ american-political-science-association.csl
 /manuscript/
 project-note.md
 scripts/setup.R
+
+# LaTeX render intermediates (and OneDrive duplicate copies of them)
+/*.tex
+/*.aux
+/*.log
