@@ -25,3 +25,8 @@ american-political-science-association.csl
 
 # zotero-cli agent skill (installed per-user in ~/.claude/skills)
 .claude/skills/
+
+# local-only files (personal notes, setup script with local paths, template scratch)
+/manuscript/
+project-note.md
+scripts/setup.R
